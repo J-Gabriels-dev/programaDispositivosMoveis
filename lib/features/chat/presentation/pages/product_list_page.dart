@@ -1,5 +1,5 @@
 import 'package:aula_01_flutter/features/chat/domain/entities/product.dart';
-import 'package:aula_01_flutter/features/store/presentation/bloc/StoreListBloc.dart';
+import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_bloc.dart';
 import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_event.dart';
 import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_state.dart';
 import 'package:flutter/material.dart';
@@ -67,9 +67,12 @@ class ProductListPage extends StatelessWidget {
                             SizedBox(width: 20,),
                             Icon(Icons.star,color: Colors.amberAccent,),
                             SizedBox(width: 10,),
-                            Text(produtos.avaliacao,style: TextStyle(color: Colors.blueGrey, 
+                          Text(
+                            produtos.avaliacao.toString(),
+                            style: TextStyle(color: Colors.blueGrey, 
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,))
+                            fontWeight: FontWeight.bold,)
+                          )
                           ],
                         ),
                         

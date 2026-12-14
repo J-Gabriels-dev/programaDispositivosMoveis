@@ -1,32 +1,45 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:aula_01_flutter/features/chat/domain/entities/product.dart';
-
+import 'package:http/http.dart' as http ;
 class ProductRepository {
-    List<Product> produtos = [
-      Product(
-        
-        nome:"Fone Bluetooth",
-        categoria: "tecnologia",
-        preco: 233.30,
-        avaliacao: "4,6",
-        urLimagem: "https://http2.mlstatic.com/D_Q_NP_890401-MLA119458443723_102026-F.webp"
-        ),
-        
-      Product(
-        
-        nome:"Celular S25",
-        categoria: "tecnologia",
-        preco: 2333,
-        avaliacao: "5,0",
-        urLimagem: "https://http2.mlstatic.com/D_Q_NP_862202-MLA113250060952_072026-F.webp"
-      )
-    ];
 
 
 
-     List<Product> all(){
+     Future<List<Product>> all() async{
+        final Uri url = Uri.parse('https://dummyjson.com/products');
+        final http.Response response = await http.get(url);
+
+        final List<Product> produtos = []; 
+
+        try{
+          if(response.statusCode == 200){
+            final Map productsAsMap = jsonDecode(response.body);
+            for (Map pdt in productsAsMap["products"]){
+                Product p = Product(
+                  id: pdt["id"],
+                  nome: pdt["title"],
+                  categoria: pdt["category"],
+                  preco: pdt["price"],
+                  avaliacao: pdt["rating"],
+                    urLimagem: pdt["thumbnail"]
+                    );
+              produtos.add(p);
+            }
+
+          }
         return produtos;
+        }
+        catch(e){
+          throw Exception("Erro!");
+        }
      }
 
+     // Product getByName() async{
+      //final Uri url = Uri.parse('https://dummyjson.com/products');
+      // final http.Response response = await http.get(url);
 
 
+    // }
 }

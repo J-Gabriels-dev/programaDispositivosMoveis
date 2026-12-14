@@ -5,8 +5,11 @@ class Product  {
    String nome;
    String categoria;
    double preco;
-   String avaliacao;
+   double avaliacao;
    String urLimagem;
 
    Product({this.id, required this.nome,required this.categoria,required this.preco,required this.avaliacao,required this.urLimagem});
+
+
+   
 }

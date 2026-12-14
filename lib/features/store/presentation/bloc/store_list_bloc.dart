@@ -8,8 +8,8 @@ class Storelistbloc extends Bloc<StoreListEvent,StoreListState> {
   final ProductRepository storeRepository = ProductRepository();
   Storelistbloc() : super(StoreListLoading()) {
     on<StoreInitializer>((event, emit) async {
-      List<Product> vendas = storeRepository.produtos  ;
-      await Future.delayed(const Duration(seconds: 3));
+      List<Product> vendas = await storeRepository.all()  ;
+    
 
       if (vendas.isNotEmpty) {
         emit(StoreListSucess(vendas));
