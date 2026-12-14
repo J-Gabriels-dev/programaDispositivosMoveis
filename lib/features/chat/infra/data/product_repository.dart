@@ -1,11 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:aula_01_flutter/features/chat/domain/entities/product.dart';
 import 'package:http/http.dart' as http ;
 class ProductRepository {
 
-
+    final List<Product> products = []; 
 
      Future<List<Product>> all() async{
         final Uri url = Uri.parse('https://dummyjson.com/products');
