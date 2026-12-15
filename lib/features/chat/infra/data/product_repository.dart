@@ -12,7 +12,6 @@ class ProductRepository {
 
         final List<Product> produtos = []; 
 
-        try{
           if(response.statusCode == 200){
             final Map productsAsMap = jsonDecode(response.body);
             for (Map pdt in productsAsMap["products"]){
@@ -27,12 +26,12 @@ class ProductRepository {
               produtos.add(p);
             }
 
+          }else{
+            throw Exception();
           }
         return produtos;
         }
-        catch(e){
-          throw Exception("Erro!");
-        }
+      
      }
 
      // Product getByName() async{
@@ -41,4 +40,3 @@ class ProductRepository {
 
 
     // }
-}
