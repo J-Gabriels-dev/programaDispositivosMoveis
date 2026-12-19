@@ -9,12 +9,6 @@ class StoreInitializer extends StoreListEvent{}
 
 class StoreListChangeSort extends StoreListEvent{}
 
-class StoreListSearch extends StoreListEvent{
-  
-  String conteudo;
-
-  StoreListSearch({required this.conteudo});  
-}
 class StoreLoading extends StoreListEvent {
   final List<Product> produtos ;
 

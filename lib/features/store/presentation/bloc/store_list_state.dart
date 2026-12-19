@@ -1,8 +1,6 @@
 import 'package:aula_01_flutter/features/chat/domain/entities/product.dart';
 
-
 sealed class StoreListState {}
-
 
 
 class StoreListLoading extends StoreListState{}
