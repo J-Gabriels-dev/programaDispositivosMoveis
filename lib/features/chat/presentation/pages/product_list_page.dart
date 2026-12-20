@@ -4,7 +4,7 @@ import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_even
 import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:aula_01_flutter/lib/features/store/presentation/pages/product_list_detail_page';
+
 class ProductListPage extends StatefulWidget {
   const ProductListPage({super.key});
 
