@@ -1,24 +1,21 @@
 import 'package:aula_01_flutter/features/chat/domain/entities/product.dart';
+import 'package:aula_01_flutter/features/chat/presentation/pages/product_list_detail_page.dart';
 import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_bloc.dart';
 import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_event.dart';
 import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_state.dart';
+// import 'package:aula_01_flutter/features/store/presentation/pages/tela_detalhes_produto.dart'; // <-- importe sua tela aqui
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-<<<<<<< HEAD
-class ProductListPage extends StatelessWidget {
-=======
 class ProductListPage extends StatefulWidget {
->>>>>>> parent of ba234c6 (iniciando a implementação do detail)
   const ProductListPage({super.key});
 
   @override
-  State<ProductListPage> createState() => _ProductListPageState();
+  State<ProductListPage> createState() => ProductListPageState();
 }
 
-class _ProductListPageState extends State<ProductListPage> {
+class ProductListPageState extends State<ProductListPage> {
   final TextEditingController txt = TextEditingController();
-
 
   @override
   Widget build(BuildContext context) {
@@ -27,24 +24,21 @@ class _ProductListPageState extends State<ProductListPage> {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.deepPurpleAccent,
-          title:  Text("Produtos", style: TextStyle(color: Colors.white)),
+          title: Text("Produtos", style: TextStyle(color: Colors.white)),
           iconTheme: IconThemeData(color: Colors.white),
           actions: [
             BlocBuilder<StoreListBloc, StoreListState>(
               builder: (context, state) {
                 if (state is StoreListSucess) {
                   return IconButton(
-                    icon:  Icon(Icons.sort),
+                    icon: Icon(Icons.sort),
                     onPressed: () {
                       context.read<StoreListBloc>().add(StoreListChangeSort());
                     },
                   );
                 }
 
-                return  Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Icon(Icons.shopping_cart),
-                );
+                return const SizedBox.shrink();
               },
             ),
           ],
@@ -63,13 +57,13 @@ class _ProductListPageState extends State<ProductListPage> {
                       trailing: [
                         IconButton(
                           onPressed: () {
+                            if (txt.text.isEmpty) return;
                             txt.clear();
-
                             context.read<StoreListBloc>().add(
                               StoreListSearch(conteudo: ''),
                             );
                           },
-                          icon:  Icon(Icons.cancel),
+                          icon: const Icon(Icons.cancel),
                         ),
                       ],
                       onSubmitted: (conteudo) {
@@ -87,7 +81,7 @@ class _ProductListPageState extends State<ProductListPage> {
 
                   Expanded(
                     child: state.produtos.isEmpty
-                        ?  Center(
+                        ? Center(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -114,6 +108,17 @@ class _ProductListPageState extends State<ProductListPage> {
 
                               return Card(
                                 child: ListTile(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            ProductListDetailPage(
+                                              produto: produto,
+                                            ),
+                                      ),
+                                    );
+                                  },
                                   minLeadingWidth: 0,
                                   leading: Image.network(
                                     produto.urLimagem,
@@ -133,29 +138,27 @@ class _ProductListPageState extends State<ProductListPage> {
                                     children: [
                                       Text(
                                         produto.categoria,
-                                        style:  TextStyle(
-                                          color: Colors.grey,
-                                        ),
+                                        style: TextStyle(color: Colors.grey),
                                       ),
                                       Row(
                                         children: [
                                           Text(
                                             produto.preco.toString(),
-                                            style:  TextStyle(
+                                            style: TextStyle(
                                               color: Colors.deepPurple,
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
-                                           SizedBox(width: 20),
-                                           Icon(
+                                          SizedBox(width: 20),
+                                          Icon(
                                             Icons.star,
                                             color: Colors.amberAccent,
                                           ),
-                                           SizedBox(width: 10),
+                                          SizedBox(width: 10),
                                           Text(
                                             produto.avaliacao.toString(),
-                                            style:  TextStyle(
+                                            style: TextStyle(
                                               color: Colors.blueGrey,
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold,
@@ -165,7 +168,7 @@ class _ProductListPageState extends State<ProductListPage> {
                                       ),
                                     ],
                                   ),
-                                  trailing:  Icon(
+                                  trailing: Icon(
                                     Icons.arrow_forward_ios_outlined,
                                   ),
                                 ),
@@ -181,7 +184,7 @@ class _ProductListPageState extends State<ProductListPage> {
               return Center(child: Text(state.msg));
             }
 
-            return  Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           },
         ),
       ),

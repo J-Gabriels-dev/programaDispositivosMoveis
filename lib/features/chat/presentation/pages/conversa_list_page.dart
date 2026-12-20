@@ -1,4 +1,3 @@
-
 import 'package:aula_01_flutter/features/chat/presentation/bloc/conversa_list_bloc.dart';
 import 'package:aula_01_flutter/features/chat/presentation/bloc/conversa_list_event.dart';
 import 'package:aula_01_flutter/features/chat/presentation/bloc/conversa_list_state.dart';
