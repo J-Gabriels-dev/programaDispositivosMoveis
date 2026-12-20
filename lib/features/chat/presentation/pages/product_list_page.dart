@@ -5,7 +5,11 @@ import 'package:aula_01_flutter/features/store/presentation/bloc/store_list_stat
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+<<<<<<< HEAD
 class ProductListPage extends StatelessWidget {
+=======
+class ProductListPage extends StatefulWidget {
+>>>>>>> parent of ba234c6 (iniciando a implementação do detail)
   const ProductListPage({super.key});
 
   @override
