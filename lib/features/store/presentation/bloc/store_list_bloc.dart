@@ -20,16 +20,36 @@ class StoreListBloc extends Bloc<StoreListEvent,StoreListState> {
         emit(StoreFailure("Houve um erro inesperado! "));
       }
     });
+
     on<StoreListChangeSort>((event, emit) {
       try {
         ordemCrescente = !ordemCrescente;
         dados.sort((a, b) => a.preco.compareTo(b.preco) * (ordemCrescente ? 1: -1));
-        emit(StoreListSucess(List.from(dados)));
+        emit(StoreListSucess(dados));
       } catch (e) {
         emit(StoreFailure("Falha"));
       }
     });
-    
 
+
+    on<StoreListSearch>((event, emit) async {
+      emit(StoreListLoading());
+      if(event.conteudo.length< 3){
+        return;
+      }
+      try{
+
+        dados = await storeRepository.findByName(event.conteudo);
+
+        dados.sort((a, b) => a.preco.compareTo(b.preco) * (ordemCrescente ? 1: -1));
+        emit(StoreListSucess(dados)); 
+      }
+      catch(e){
+        emit(StoreFailure("Houve um erro inesperado! "));
+      }
+    }
+    );
+    
   }
+  
 }

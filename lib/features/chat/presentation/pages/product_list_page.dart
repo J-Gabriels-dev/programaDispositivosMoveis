@@ -13,105 +13,175 @@ class ProductListPage extends StatefulWidget {
   const ProductListPage({super.key});
 
   @override
+  State<ProductListPage> createState() => _ProductListPageState();
+}
+
+class _ProductListPageState extends State<ProductListPage> {
+  final TextEditingController txt = TextEditingController();
+
+
+  @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => StoreListBloc()..add(StoreInitializer()),
       child: Scaffold(
-        appBar: PreferredSize(
-          preferredSize: Size.fromHeight(50),
-          child: AppBar(
-            backgroundColor: Colors.deepPurpleAccent,
-            title: Text("Produtos ", style: TextStyle(color: Colors.white)),
-            iconTheme: IconThemeData(color: Colors.white),
-            actions: [
-              IconButton(
-                icon: Icon(Icons.search),
-                onPressed: () {
-                  // Ação da lupa
-                },
-              ),
-              BlocBuilder<StoreListBloc, StoreListState>(
-                builder: (context, state) {
-                  if (state is StoreListSucess) {
-                    return IconButton(
-                      icon: Icon(Icons.sort), // Ícone de ordenar
-                      onPressed: () => context.read<StoreListBloc>().add(
-                        StoreListChangeSort(),
-                      ),
-                    );
-                  }
-                  // Se for erro (StoreFailure) ou carregando, exibe o ícone do carrinho
-                  return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Icon(Icons.shopping_bag_outlined),
+        appBar: AppBar(
+          backgroundColor: Colors.deepPurpleAccent,
+          title:  Text("Produtos", style: TextStyle(color: Colors.white)),
+          iconTheme: IconThemeData(color: Colors.white),
+          actions: [
+            BlocBuilder<StoreListBloc, StoreListState>(
+              builder: (context, state) {
+                if (state is StoreListSucess) {
+                  return IconButton(
+                    icon:  Icon(Icons.sort),
+                    onPressed: () {
+                      context.read<StoreListBloc>().add(StoreListChangeSort());
+                    },
                   );
-                },
-              ),
-            ],
-          ),
+                }
+
+                return  Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: Icon(Icons.shopping_cart),
+                );
+              },
+            ),
+          ],
         ),
+
         body: BlocBuilder<StoreListBloc, StoreListState>(
           builder: (context, state) {
             if (state is StoreListSucess) {
-              return ListView.builder(
-                itemCount: state.produtos.length,
-                itemBuilder: (context, index) {
-                  final Product produtos = state.produtos[index];
-                  return Card(
-                    child: ListTile(
-                      minLeadingWidth: 0,
-                      leading: Image.network(
-                        produtos.urLimagem,
-                        width: 80,
-                        height: 80,
-                        fit: BoxFit.cover,
+              return Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: SearchBar(
+                      controller: txt,
+                      hintText: "Buscar produto...",
+                      trailing: [
+                        IconButton(
+                          onPressed: () {
+                            txt.clear();
+
+                            context.read<StoreListBloc>().add(
+                              StoreListSearch(conteudo: ''),
+                            );
+                          },
+                          icon:  Icon(Icons.cancel),
+                        ),
+                      ],
+                      onSubmitted: (conteudo) {
+                        context.read<StoreListBloc>().add(
+                          StoreListSearch(conteudo: conteudo),
+                        );
+                      },
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
-                      title: Text(
-                        produtos.nome,
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            produtos.categoria,
-                            style: TextStyle(color: Colors.grey),
-                          ),
-                          Row(
-                            children: <Widget>[
-                              Text(
-                                produtos.preco.toString(),
-                                style: TextStyle(
-                                  color: Colors.deepPurple,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(width: 20),
-                              Icon(Icons.star, color: Colors.amberAccent),
-                              SizedBox(width: 10),
-                              Text(
-                                produtos.avaliacao.toString(),
-                                style: TextStyle(
-                                  color: Colors.blueGrey,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      trailing: Icon(Icons.arrow_forward_ios_outlined),
                     ),
-                  );
-                },
+                  ),
+
+                  Expanded(
+                    child: state.produtos.isEmpty
+                        ?  Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.search_off,
+                                  size: 60,
+                                  color: Colors.grey,
+                                ),
+                                SizedBox(height: 12),
+                                Text(
+                                  "Produto não encontrado",
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : ListView.builder(
+                            itemCount: state.produtos.length,
+                            itemBuilder: (context, index) {
+                              final Product produto = state.produtos[index];
+
+                              return Card(
+                                child: ListTile(
+                                  minLeadingWidth: 0,
+                                  leading: Image.network(
+                                    produto.urLimagem,
+                                    width: 80,
+                                    height: 80,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  title: Text(
+                                    produto.nome,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  subtitle: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        produto.categoria,
+                                        style:  TextStyle(
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            produto.preco.toString(),
+                                            style:  TextStyle(
+                                              color: Colors.deepPurple,
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                           SizedBox(width: 20),
+                                           Icon(
+                                            Icons.star,
+                                            color: Colors.amberAccent,
+                                          ),
+                                           SizedBox(width: 10),
+                                          Text(
+                                            produto.avaliacao.toString(),
+                                            style:  TextStyle(
+                                              color: Colors.blueGrey,
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  trailing:  Icon(
+                                    Icons.arrow_forward_ios_outlined,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
               );
             }
+
             if (state is StoreFailure) {
               return Center(child: Text(state.msg));
             }
-            return const Center(child: CircularProgressIndicator());
+
+            return  Center(child: CircularProgressIndicator());
           },
         ),
       ),
