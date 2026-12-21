@@ -70,10 +70,12 @@ class ProductListDetailPageState extends State<ProductListDetailPage> {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
+                        color: Colors.black
                       ),
                     ),
                     SizedBox(height: 16),
-                    Row(
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
                           "R\$ ${produto.preco.toStringAsFixed(2)}",
@@ -83,10 +85,17 @@ class ProductListDetailPageState extends State<ProductListDetailPage> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Spacer(),
-                        Icon(Icons.star, color: Colors.amberAccent, size: 26),
-                        SizedBox(width: 6),
+                        
+                    
+                      ],
+                    ),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                      
                         Text(
+                        
                           produto.avaliacao.toString(),
                           style: TextStyle(
                             color: Colors.blueGrey,
@@ -94,9 +103,10 @@ class ProductListDetailPageState extends State<ProductListDetailPage> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
+                        SizedBox(width: 6),
+                       Icon(Icons.star, color: Colors.amberAccent, size: 26),
+                    ],)                  
+                    ],
                 ),
               );
             }
